@@ -19,21 +19,23 @@ body{
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
+
     animation:zoom 15s ease-in-out infinite alternate;
 }
 
 @keyframes zoom{
-    from{
-        background-size:100%;
-    }
-    to{
-        background-size:110%;
-    }
+    from{background-size:100%;}
+    to{background-size:110%;}
 }
 
 .login-box{
+
+    position:relative;
+    z-index:2;
+
     width:420px;
     padding:45px;
+
     border-radius:25px;
 
     background:rgba(10,10,10,.45);
@@ -47,174 +49,159 @@ body{
     inset 0 0 20px rgba(255,255,255,.04);
 
     animation:float 4s ease-in-out infinite;
+
+}
+
+.login-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:25px;
+
+    pointer-events:none;
+
+    background:linear-gradient(45deg,#ff3c00,#ff9500,#ff3c00);
+
+    z-index:-1;
+
+    animation:borderGlow 4s linear infinite;
+
+}
+
+@keyframes borderGlow{
+    from{filter:hue-rotate(0deg);}
+    to{filter:hue-rotate(360deg);}
 }
 
 @keyframes float{
 
-0%,100%{
-transform:translateY(0);
-}
+    0%,100%{
+        transform:translateY(0);
+    }
 
-50%{
-transform:translateY(-10px);
-}
+    50%{
+        transform:translateY(-10px);
+    }
 
 }
 
 .login-box h1{
 
-font-size:55px;
-letter-spacing:6px;
-text-align:center;
-color:white;
-text-shadow:0 0 15px #ff4d00;
+    font-size:55px;
+    letter-spacing:6px;
+    text-align:center;
+    color:white;
+    text-shadow:0 0 15px #ff4d00;
 
 }
 
 .login-box p{
 
-text-align:center;
-color:#ff8a00;
-margin:15px 0 40px;
-letter-spacing:3px;
-font-size:14px;
+    text-align:center;
+    color:#ff8a00;
+    margin:15px 0 40px;
+    letter-spacing:3px;
+    font-size:14px;
 
 }
 
 .input-box{
 
-position:relative;
-margin-bottom:35px;
+    position:relative;
+    margin-bottom:35px;
 
 }
 
 .input-box input{
 
-width:100%;
-padding:16px 10px;
+    width:100%;
+    padding:16px 10px;
 
-background:transparent;
+    background:transparent;
 
-border:none;
-border-bottom:2px solid rgba(255,255,255,.25);
+    border:none;
+    border-bottom:2px solid rgba(255,255,255,.25);
 
-color:white;
-font-size:17px;
+    color:white;
+    font-size:17px;
 
-outline:none;
-
-transition:.4s;
+    outline:none;
 
 }
 
 .input-box label{
 
-position:absolute;
+    position:absolute;
 
-left:10px;
-top:16px;
+    left:10px;
+    top:16px;
 
-color:#bfbfbf;
+    color:#bfbfbf;
 
-pointer-events:none;
+    pointer-events:none;
 
-transition:.4s;
+    transition:.3s;
 
 }
 
 .input-box input:focus,
 .input-box input:valid{
 
-border-bottom:2px solid #ff6a00;
+    border-bottom:2px solid #ff6a00;
 
 }
 
 .input-box input:focus+label,
 .input-box input:valid+label{
 
-top:-12px;
+    top:-12px;
 
-font-size:13px;
+    font-size:13px;
 
-color:#ff8a00;
+    color:#ff8a00;
 
 }
 
 button{
 
-width:100%;
+    width:100%;
 
-padding:16px;
+    padding:16px;
 
-border:none;
+    border:none;
 
-border-radius:50px;
+    border-radius:50px;
 
-font-size:18px;
+    cursor:pointer;
 
-font-weight:bold;
+    font-size:18px;
 
-letter-spacing:2px;
+    font-weight:bold;
 
-cursor:pointer;
+    color:white;
 
-color:white;
+    background:linear-gradient(90deg,#ff3c00,#ff9500);
 
-background:linear-gradient(90deg,#ff3c00,#ff9500);
-
-transition:.35s;
+    transition:.3s;
 
 }
 
 button:hover{
 
-transform:translateY(-3px);
+    transform:translateY(-3px);
 
-box-shadow:
-0 0 20px #ff5e00,
-0 0 40px rgba(255,94,0,.5);
+    box-shadow:
+    0 0 20px #ff5e00,
+    0 0 40px rgba(255,94,0,.5);
 
 }
 
 button:active{
 
-transform:scale(.98);
-
-}
-
-.login-box::before{
-
-content:"";
-
-position:absolute;
-
-inset:-2px;
-
-border-radius:25px;
-
-padding:2px;
-
-background:linear-gradient(45deg,#ff3c00,#ff9500,#ff3c00);
-
--webkit-mask:
-linear-gradient(#fff 0 0) content-box,
-linear-gradient(#fff 0 0);
-
--webkit-mask-composite:xor;
-mask-composite:exclude;
-
-animation:borderGlow 4s linear infinite;
-
-}
-
-@keyframes borderGlow{
-
-0%{
-filter:hue-rotate(0deg);
-}
-
-100%{
-filter:hue-rotate(360deg);
-}
+    transform:scale(.98);
 
 }
